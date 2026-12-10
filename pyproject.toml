@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-relay"
+version = "0.1.0"
+description = "Measured research-paper assistant and load-test stand-in"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27,<1",
+  "pypdf>=5,<7",
+  "starlette>=0.46,<2",
+  "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+retrieval = ["rank-bm25>=0.2,<1", "sentence-transformers>=3,<6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/papers/*.pdf
+data/papers/extracted/
+results/*.jsonl
+!results/answers.jsonl
+results/*.parquet
+!results/.gitkeep
+dist/
+build/
+*.egg-info/
